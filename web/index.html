@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1631">
+<meta name="description" content="Drop balls, level up buckets, turn pennies into trillions.">
+<title>Pinkorpu</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1 class="logo">PINKORPU</h1>
+  <div class="purse" aria-live="off">
+    <span class="coin" data-icon="coin"></span>
+    <strong id="coins">0</strong>
+    <span id="cps">0 / sec</span>
+    <span id="boost" hidden></span>
+  </div>
+  <nav class="tools">
+    <button id="btn-trophy" class="round" data-icon="trophy" aria-label="Achievements"></button>
+    <button id="btn-board" class="round" data-icon="podium" aria-label="Leaderboard"></button>
+    <button id="btn-sound" class="round" data-icon="sound" aria-label="Sound" aria-pressed="true"></button>
+  </nav>
+</header>
+
+<main>
+  <section class="panel play" aria-label="Board">
+    <div class="autobar">
+      <button id="btn-auto" class="round blue" aria-label="Pause auto drop"></button>
+      <div class="track"><div id="auto-fill"></div></div>
+    </div>
+    <div class="screen">
+      <canvas id="board" aria-label="Plinko board. Click to drop a ball."></canvas>
+      <div class="chip count"><span data-icon="coin"></span><b id="free">1/1</b></div>
+      <div id="spares" class="spares"></div>
+    </div>
+    <div class="actions">
+      <button id="btn-drop" class="big pink">DROP IT!</button>
+      <button id="btn-bonus" class="big green"><i class="charge"></i><span data-icon="gift"></span><span id="bonus-label">DROP TIER I BALL</span></button>
+    </div>
+  </section>
+
+  <section class="panel side" aria-label="Upgrades">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="pages"></div>
+  </section>
+</main>
+
+<div id="toasts" role="status"></div>
+<div id="offline-bar" hidden>Reconnecting to the server…</div>
+<div id="ghost" hidden></div>
+
+<dialog id="dlg"><form method="dialog"><button class="round close" data-icon="close" aria-label="Close"></button></form><h2 id="dlg-title"></h2><div id="dlg-body"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "pinkorpu", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "server"], "port": 8420 }
+  ]
+}

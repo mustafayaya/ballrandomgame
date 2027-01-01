@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinkorpu admin</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="/admin.css">
+<script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+<header><h1>Pinkorpu admin</h1><span id="online"></span><a href="/">Open the game</a></header>
+
+<form id="login" class="card">
+  <h2>Sign in</h2>
+  <p>Paste the token from <code>data/admin_token</code>. It stays in this tab only.</p>
+  <div class="line"><input id="token" type="password" autocomplete="off" aria-label="Admin token" required><button>Continue</button></div>
+  <p id="login-error" class="bad" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <section class="card">
+    <h2>Webhooks</h2>
+    <p>Each matching event is sent as a signed JSON POST. Use <code>*</code> as a wildcard, such as <code>bucket.*</code>.</p>
+    <form id="new-hook" class="line">
+      <input name="url" type="url" placeholder="https://example.com/hook" aria-label="Webhook address" required>
+      <input name="events" placeholder="prestige.completed, bucket.*" aria-label="Events, separated by commas" required>
+      <button>Add webhook</button>
+    </form>
+    <div id="secret" class="secret" hidden></div>
+    <div id="webhooks" class="stack"></div>
+    <h3>Recent deliveries</h3>
+    <div class="scroll"><table id="deliveries"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Plugins</h2>
+    <p>Python files in <code>plugins/</code>. Reload after editing one. <button id="reload" class="small">Reload from disk</button></p>
+    <div id="plugins" class="stack"></div>
+    <h3>Registered hooks</h3>
+    <div class="scroll"><table id="hooks"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Inbound hook</h2>
+    <p>Other services can POST JSON here to drop balls, start a boost or show a message. Treat the address like a password.</p>
+    <div class="line"><input id="inbound" readonly aria-label="Inbound address"><button id="rotate" class="small">Replace address</button></div>
+    <div class="line">
+      <button id="try-ball" class="small">Drop a Tier II ball for everyone online</button>
+      <button id="try-boost" class="small">2x boost for 30 seconds</button>
+    </div>
+    <p id="try-result" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>Live events</h2>
+    <label class="check"><input type="checkbox" id="hide-balls" checked> Hide ball events</label>
+    <div id="events" class="events"></div>
+  </section>
+
+  <section class="card wide">
+    <h2>What you can hook into</h2>
+    <div class="scroll"><table id="catalogue"></table></div>
+  </section>
+</main>
+</body>
+</html>
