@@ -1,8 +1,11 @@
 import { Board } from './board.js';
-import { Net } from './net.js';
 import { $, UI, hold } from './ui.js';
 import { fillIcons, icon } from './icons.js';
 import { sound } from './audio.js';
+
+// GitHub Pages has no server, so there the game runs in the page (see tools/pages.py).
+const inBrowser = document.documentElement.dataset.backend === 'browser';
+const { Net } = await import(inBrowser ? './browser/net.js' : './net.js');
 
 fillIcons();
 const board = new Board($('board'));
@@ -53,6 +56,7 @@ $('btn-bonus').onclick = () => (ui.s?.bonus.left && $('btn-bonus').getAttribute(
 $('btn-auto').onclick = () => net.send('auto', { on: !ui.s.auto.on });
 $('btn-trophy').onclick = () => ui.achievements();
 $('btn-board').onclick = () => ui.leaderboard();
+$('btn-board').hidden = !net.leaderboard;
 const paintSound = () => { $('btn-sound').innerHTML = icon(sound.on ? 'sound' : 'mute'); $('btn-sound').setAttribute('aria-pressed', sound.on); };
 $('btn-sound').onclick = () => { sound.toggle(); paintSound(); };
 paintSound();

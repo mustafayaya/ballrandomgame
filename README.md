@@ -2,6 +2,8 @@
 
 A browser Plinko clicker inspired by [PLINKO! on CrazyGames](https://www.crazygames.com/game/plinko-rpu). Drop balls, level up buckets, buy upgrades, and climb Cashout, Invest, Ascend and Supreme.
 
+**Play it:** https://mustafayaya.github.io/ballrandomgame/
+
 Built and tested on Python 3.14. It uses only the standard library: no packages to install, no build step.
 
 ```bash
@@ -24,6 +26,18 @@ The server decides everything. For each ball it picks a random seed, simulates t
 | `server/web.py`, `server/app.py` | HTTP and WebSocket server, routes |
 | `plugins/` | Your plugins |
 | `web/` | The client |
+
+## The GitHub Pages version
+
+GitHub Pages cannot run Python, so the page it serves (`index.html` in the top folder) runs the whole game in the browser and saves it in that browser's storage. The rules, prices and odds are the same. What needs a server is missing: the leaderboard, plugins, webhooks, the inbound hook and the admin page.
+
+Pages publishes the `main` branch, so a push updates the site. After changing prices, physics, achievements or `web/index.html`, rebuild its files first:
+
+```bash
+python3 -m tools.pages
+```
+
+`web/js/browser/game.js` mirrors `server/game/session.py`: change both together. `tests/test_browser.py` plays the same games on both and compares every number.
 
 ## Hooks
 

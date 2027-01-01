@@ -1,5 +1,7 @@
 // Session + socket with reconnect.
 export class Net {
+  leaderboard = true;
+
   constructor(onMessage, onStatus) {
     this.onMessage = onMessage;
     this.onStatus = onStatus;
